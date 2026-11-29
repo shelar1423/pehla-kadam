@@ -8,9 +8,9 @@ const MOMENTS=[
 {id:'meet',t:'Speak in a group',tag:'groups',say:'I’d like to add something.',sizes:['Write the point you want to make','Say it to one person first','Say it in the group'],who:'Team lead',l:['Does anyone want to add anything?','Can you tell us more?','Thanks, that helps.'],r:['Anything else? We are short on time.','What do you mean exactly?','Okay, moving on.']},
 {id:'int',t:'Job interview introduction',tag:'stakes',say:'Let me tell you about my work.',sizes:['Write what you want them to know','Say it to someone you trust','Say it in the interview'],who:'Interviewer',l:['Tell me about yourself.','What are you proud of?','Thank you.'],r:['Briefly, introduce yourself.','Why should we pick you?','Next question.']},
 {id:'vol',t:'Stutter on purpose',tag:'open',say:'A sentence of your choice.',sizes:['Try it alone','Try it with someone you trust','Try it once with a stranger'],who:'Shop assistant',l:['Hello, can I help?','Which one?','Sure.'],r:['Yes?','Which one, quickly?','Okay.']}];
-const TAGS={strangers:'Quick talk with strangers',name:'Saying my name',phone:'Phone calls',groups:'Groups',stakes:'Interviews and high stakes',open:'Being open about my stutter'};
+const TAGS={strangers:'Talking to strangers',name:'Saying my name',phone:'Phone calls',groups:'Speaking in groups',stakes:'Interviews and big moments',open:'Being open about my stutter'};
 const FEARS=['I won’t get the word out','They’ll get impatient','They’ll laugh or stare','They’ll finish my sentence','They’ll think less of me'];
 const LIKELY=['Hardly','Maybe','Likely','Certain'];
-const CARDS={en:['English','I stutter. I’ll finish what I’m saying, so please wait.','en'],hi:['हिन्दी','मुझे हकलाहट है। कृपया मेरी बात पूरी होने तक रुकिए।','hi'],mr:['मराठी','मला बोलताना अडखळायला होतं. कृपया माझं बोलणं पूर्ण होईपर्यंत थांबा.','mr']};
+const CARDS={en:['English','I stutter. Please wait while I finish speaking.','en'],hi:['हिन्दी','मुझे हकलाहट है। कृपया मेरी बात पूरी होने तक रुकिए।','hi'],mr:['मराठी','मला बोलताना अडखळायला होतं. कृपया माझं बोलणं पूर्ण होईपर्यंत थांबा.','mr']};
 // Sizes with no speaking in them: never asked or counted as "said it in your own words".
 const QUIET={bus:[0],chai:[0],ask:[0],call:[0],ivr:[0,1],meet:[0],int:[0]};
