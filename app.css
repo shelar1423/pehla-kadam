@@ -543,3 +543,20 @@ audio{width:100%}
 .hometop .kd{width:60px;height:60px}
 .call-in:has(.dock[data-st="them"]) .stage.art img{animation:kd-chat 1.4s ease-in-out infinite;transform-origin:50% 80%}
 .fimg img.scene,.sethero img.scene{object-fit:contain;object-position:50% 100%;background:var(--hero-1)}
+
+/* ---------- v16: quick card, tabs, shorter heroes ---------- */
+.topbtns{display:flex;gap:var(--s2);flex:none}
+.iconbtn{width:auto;min-height:44px;padding:0 var(--s4) 0 var(--s3);display:inline-flex;align-items:center;gap:var(--s2);border-radius:var(--r-pill);background:var(--brand-tint);box-shadow:inset 0 0 0 1px var(--brand-line);color:var(--brand-ink);font:var(--t-foot);font-weight:700}
+.iconbtn:hover{background:var(--brand-tint)}
+.iconbtn svg{width:18px;height:18px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:var(--r-pill);background:var(--fill);position:sticky;top:0;z-index:3}
+.tabs button{flex:1;min-height:40px;width:auto;padding:0 var(--s2);border-radius:var(--r-pill);background:none;box-shadow:none;font:var(--t-foot);font-weight:600;color:var(--text-2)}
+.tabs button:hover{background:none}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:var(--shadow-1)}
+.tabpanel{margin-top:calc(var(--s4) - var(--section));animation:rise .25s ease both}
+.donehead .band.inset{height:170px}
+.donehead .head{margin-top:var(--s4)}
+.duo2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s2)}
+.duo2 button{min-height:44px}
+.sethero{aspect-ratio:2.1}
+@media (prefers-reduced-motion:reduce){.tabpanel{animation:none}}

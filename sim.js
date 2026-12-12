@@ -12,7 +12,7 @@ const sim=id=>{if(SIMS[id])return SIMS[id];const m=M(id);if(!m)return null;const
   return {title:m.t,place:TAGS[m.tag]||'Your moment',who:m.who,generic:true,img:SC.includes(id)?`scene-${id}.png`:'',
     intro:`${m.who} speaks, you answer. Three turns, about a minute.`,
     turns:m.l.map((l,i)=>({say:i?SAY2[i-1]:(m.say||'Say what you came to say.'),last:i===m.l.length-1,lines:{calm:ln('l'+i,l),normal:ln('l'+i,l),rushed:ln('r'+i,m.r[i]||l)}}))}};
-const scene=(sc,q)=>sc.generic?(sc.img?`assets/${sc.img}`:'assets/kadam-talk.png'):`assets/sim/${q?'stall-queue.jpg?v=2':'stall.jpg?v=2'}`;
+const scene=(sc,q)=>sc.generic?(sc.img?`assets/${sc.img}`:'assets/kadam-talk.png'):`assets/sim/${q?'stall-queue.jpg?v=3':'stall.jpg?v=3'}`;
 const PRESETS=[{n:'Gentle',d:'Patient, quiet, no one waiting',c:{pace:0,queue:0,noise:0,cut:0}},{n:'Everyday',d:'Normal pace, a busy street',c:{pace:1,queue:1,noise:1,cut:0}},{n:'Tough',d:'Rushed, a queue, interruptions',c:{pace:2,queue:1,noise:1,cut:1}}];
 const presetOf=c=>PRESETS.findIndex(p=>Object.entries(p.c).every(([k,v])=>c[k]===v));
 const level=c=>c.pace+c.queue+c.noise+c.cut;
@@ -103,16 +103,16 @@ P.simcheck=()=>{if(!R)return P.home();return `<div class="bar-top"></div>${head(
 
 P.simdone=()=>{const x=(S.sims||[]).at(-1);if(!x)return P.home();const m=METHODS[x.next],rough=x.ended||x.swap===2,sc=sim(x.id)||sim('chai'),act=S.active?.mid===x.id;
   const hist=runs(x.id).slice(-6),dot=v=>v==null?'':`<i class="${['a','b','c'][v]}" title="${['None','A bit','Often'][v]}"></i>`;
-  return `${kadam(rough?'calm':'cheer','',1,rough?'calm':'sun')}
-  <div class="head center"><h1 tabindex="-1">${rough?'That was a real one.':sc.generic?'Nice work.':'Nice work at the stall.'}</h1><p class="soft">${rough?'Hard runs count the most. Here’s what went well.':'Here’s what went well, and one thing to try.'}</p></div>
-  <section class="section"><h2 class="eyebrow">What went well</h2><ul class="wins">${x.good.map(g=>`<li>${svg(I.heart)}<span>${esc(g)}</span></li>`).join('')}</ul></section>
-  <section class="section"><h2 class="eyebrow">One thing to try next</h2>
-  <div class="method"><b>${esc(m.t)}</b><p class="soft">${esc(m.why)}</p><ol>${m.how.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>
-  <button data-s="focus" data-k="${x.next}" aria-pressed="${S.simFocus===x.next}">${S.simFocus===x.next?'Set as your focus':'Try this next run'}</button></div></section>
-  ${R?.url?`<section class="section"><h2 class="eyebrow">Listen to yourself</h2><audio controls src="${R.url}"></audio><p class="soft small">This recording disappears when you leave.</p></section>`:''}
-  ${hist.length>1?`<section class="section"><h2 class="eyebrow">Word swaps, last ${hist.length} runs</h2><div class="trend">${hist.map(h=>dot(h.swap)).join('')}</div><p class="soft small">Compared only with yourself. No scores, no streaks.</p></section>`:''}
-  <p class="soft small center-t">Tips here are general, not medical advice. A speech therapist can tailor them to you.</p>
-  <div class="actions">${act?`<button class="go" data-go="go">Back to my real-life step</button><button data-s="again">Practise again</button>`:`<button class="go" data-s="again">Practise again</button><button data-go="plan-${x.id}">Plan the real one</button>`}<button class="plain" data-go="home">Done</button></div>`};
+  const tabs=[['well','Went well'],['next','Try next']];if(R?.url)tabs.push(['listen','Listen']);if(hist.length>1)tabs.push(['trend','Over time']);
+  const T=S.doneTab&&tabs.some(t=>t[0]===S.doneTab)?S.doneTab:'well';
+  const panel={well:`<ul class="wins">${x.good.map(g=>`<li>${svg(I.heart)}<span>${esc(g)}</span></li>`).join('')}</ul>`,
+   next:`<div class="method"><b>${esc(m.t)}</b><p class="soft">${esc(m.why)}</p><ol>${m.how.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><button data-s="focus" data-k="${x.next}" aria-pressed="${S.simFocus===x.next}">${S.simFocus===x.next?'Set as your focus':'Try this next run'}</button></div><p class="soft small">General tips, not medical advice. A speech therapist can tailor them to you.</p>`,
+   listen:`<audio controls src="${R?.url||''}"></audio><p class="soft small">This recording disappears when you leave.</p>`,
+   trend:`<div class="trend">${hist.map(h=>dot(h.swap)).join('')}</div><p class="soft small">Word swaps in your last ${hist.length} runs. Compared only with yourself.</p>`};
+  return `<div class="donehead">${kadam(rough?'calm':'cheer','',2,rough?'calm':'sun')}<div class="head center"><h1 tabindex="-1">${rough?'That was a real one.':sc.generic?'Nice work.':'Nice work at the stall.'}</h1><p class="soft">${rough?'Hard runs count the most.':'Here’s what went well, and one thing to try.'}</p></div></div>
+  <div class="tabs" role="tablist">${tabs.map(([k,l])=>`<button role="tab" data-s="tab" data-k="${k}" aria-selected="${k===T}">${l}</button>`).join('')}</div>
+  <div class="tabpanel" role="tabpanel">${panel[T]}</div>
+  <div class="actions">${act?`<button class="go" data-go="go">Back to my real-life step</button>`:`<button class="go" data-go="plan-${x.id}">Plan the real one</button>`}<div class="duo2"><button class="plain" data-s="again">Practise again</button><button class="plain" data-go="home">Done</button></div></div>`};
 
 // ---------- run engine ----------
 async function start(id){const c=cfg();R={id,cfg:{...c},beats:build(id,c),i:0,m:{turns:0,repeat:0,repeatDone:0,finish:0,finishDone:0,card:false,ended:false},t0:Date.now()};
@@ -134,7 +134,7 @@ function step(){if(!R||location.hash!=='#simrun')return;const b=R.beats[R.i];if(
 function youDone(){const b=R?.beats[R.i];if(!b||b.type!=='you')return;
   if(b.ev==='repeat')R.m.repeatDone++;else if(b.ev==='finish')R.m.finishDone++;else R.m.turns++;
   R.i++;$('#wave').classList.remove('on');$('#talk').disabled=true;setTimeout(step,400)}
-function finish(ended){if(!R)return;R.m.ended=ended;lineStop();ambStop();
+function finish(ended){if(!R)return;S.doneTab='well';R.m.ended=ended;lineStop();ambStop();
   R.beats.forEach(b=>{if(b.ev==='repeat'&&b.type==='them')R.m.repeat++;if(b.ev==='finish'&&b.type==='them')R.m.finish++});
   const next=()=>{meterStop();R.stream?.getTracks().forEach(t=>t.stop());go('simcheck')};
   if(R.rec&&R.rec.state==='recording'){R.rec.onstop=()=>{R.url=URL.createObjectURL(new Blob(R.parts,{type:R.rec.mimeType}));next()};R.rec.stop()}else next()}
@@ -165,6 +165,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(!b
   if(a==='cardx'){$('#simcard').hidden=true;$('#you .go')?.focus()}
   if(a==='skipcheck')debrief(null,null,null);
   if(a==='again'){go('sim-'+((S.sims||[]).at(-1)?.id||'chai'))}
+  if(a==='tab'){S.doneTab=b.dataset.k;draw();document.querySelector(`[data-s=tab][data-k=${b.dataset.k}]`)?.focus();return}
   if(a==='focus'){S.simFocus=S.simFocus===b.dataset.k?null:b.dataset.k;save();draw()}});
 document.addEventListener('submit',e=>{if(e.target.id!=='simcheck-form')return;e.preventDefault();debrief(pick('swap'),pick('all'),pick('rush'))},true);
 document.addEventListener('change',e=>{const t=e.target;if(t.name==='preset'){const p=PRESETS[+t.value].c;Object.entries(p).forEach(([k,v])=>{const r=$(`[name=${k}][value="${v}"]`);if(r)r.checked=true});Object.assign(cfg(),p);save()}
