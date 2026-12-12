@@ -12,7 +12,7 @@ const sim=id=>{if(SIMS[id])return SIMS[id];const m=M(id);if(!m)return null;const
   return {title:m.t,place:TAGS[m.tag]||'Your moment',who:m.who,generic:true,img:SC.includes(id)?`scene-${id}.png`:'',
     intro:`${m.who} speaks, you answer. Three turns, about a minute.`,
     turns:m.l.map((l,i)=>({say:i?SAY2[i-1]:(m.say||'Say what you came to say.'),last:i===m.l.length-1,lines:{calm:ln('l'+i,l),normal:ln('l'+i,l),rushed:ln('r'+i,m.r[i]||l)}}))}};
-const scene=(sc,q)=>sc.generic?(sc.img?`assets/${sc.img}`:'assets/kadam-talk.png'):`assets/sim/${q?'stall-queue.jpg':'stall.jpg'}`;
+const scene=(sc,q)=>sc.generic?(sc.img?`assets/${sc.img}`:'assets/kadam-talk.png'):`assets/sim/${q?'stall-queue.jpg?v=2':'stall.jpg?v=2'}`;
 const PRESETS=[{n:'Gentle',d:'Patient, quiet, no one waiting',c:{pace:0,queue:0,noise:0,cut:0}},{n:'Everyday',d:'Normal pace, a busy street',c:{pace:1,queue:1,noise:1,cut:0}},{n:'Tough',d:'Rushed, a queue, interruptions',c:{pace:2,queue:1,noise:1,cut:1}}];
 const presetOf=c=>PRESETS.findIndex(p=>Object.entries(p.c).every(([k,v])=>c[k]===v));
 const level=c=>c.pace+c.queue+c.noise+c.cut;
